@@ -1,0 +1,12 @@
+{
+    "auto-close-tag.activationOnLanguage": [
+        "html",
+        "django-html",
+        "xml",
+        "php",
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact"
+    ],
+}

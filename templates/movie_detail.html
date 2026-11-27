@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="row">
+        <div   div class="col-md-8">
+            <h1>Дюна: Часть 2</h1>
+            <p class="lead">Герцог Пол Атрейдес объединяется с Чани и фременами, чтобы отомстить заговорщикам, уничтожившим его семью.</p>
+            <p><strong>Жанр:</strong> Фантастика, Боевик, Драма</p>
+            <p><strong>Длительность: </strong>166 минут</p>
+        </div>
+
+        <div class="col-md-4">
+            <h3 class="mb-3">Выберите сеанс</h3>
+            
+            <div class="list-group mb-4">
+                <button class="list-group-item list-group-item-action d-flex justify-content-between aling-items-center">
+                    Зал 1 (VIP) - 18:00
+                    <span class="badge bg-primary rounded-pill">500 ₽</span>
+                </button>
+                <button class="list-group-item list-group-item-action d-flex justify-content-between aling-items-center">
+                    Зал 2 - 21:00
+                    <span class="badge bg-primary rounded-pill">350 ₽</span>
+                </button>
+            </div>
+            
+           <a href="{% url 'seats' %}" class="btn btn-success btn-lg w-100">Выбрать места</a>
+        </div>
+    </div>
+    
+{% endblock %}
