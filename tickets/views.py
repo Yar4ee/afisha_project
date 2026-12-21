@@ -68,11 +68,11 @@ def seat_selection(request, session_id):
                         price=session.base_price
                     )
 
-                    BookingHistory.objects.create(
-                        booking=booking,
-                        old_status="",
-                        new_status=Booking.Status.RESERVED
-                    )
+                    # BookingHistory.objects.create(
+                    #     booking=booking,
+                    #     old_status="",
+                    #     new_status=Booking.Status.RESERVED
+                    # )
 
                 messages.success(
                     request, "Место успешно забронировано"
@@ -111,11 +111,11 @@ def checkout(request, booking_id):
                 booking.status = Booking.Status.PAID
                 booking.save(update_fields=["status"])
 
-                BookingHistory.objects.create(
-                    booking=booking,
-                    old_status=Booking.Status.RESERVED,
-                    new_status=Booking.Status.PAID
-                )
+                # BookingHistory.objects.create(
+                #     booking=booking,
+                #     old_status=Booking.Status.RESERVED,
+                #     new_status=Booking.Status.PAID
+                # )
 
             messages.success(
                 request, "Оплата прошла успешно. Билет оформляется"
