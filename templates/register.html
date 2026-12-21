@@ -1,0 +1,153 @@
+
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Афиша{% endblock %}
+
+{% block extra_css %}
+<style>
+    .register-card {
+        max-width: 650px;
+        margin: 20px auto;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .register-header {
+        padding: 30px;
+    }
+
+    .register-body {
+        padding: 40px 50px;
+    }
+
+    .register-field {
+        margin-bottom: 25px;
+    }
+
+    .register-field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .register-field input {
+        width: 100%;
+    }
+
+    .register-help {
+        color: #6c757d;
+        font-size: 14px;
+        margin-top: 8px;
+        white-space: pre-line;
+        line-height: 1.7;
+    }
+
+    .register-errors {
+        color: #dc3545;
+        font-size: 14px;
+        margin-top: 6px;
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="card shadow-lg register-card">
+
+        <!-- Заголовок -->
+        <div class="card-header bg-dark text-white text-center register-header">
+
+            <h2 class="fw-bold mb-2">
+                Создание аккаунта
+            </h2>
+
+            <p class="mb-0 text-white-50 fs-5">
+                Зарегистрируйтесь, чтобы бронировать билеты
+            </p>
+
+        </div>
+
+
+        <div class="card-body register-body">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <!-- Общие ошибки формы -->
+                {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Поля регистрации -->
+                {% for field in form %}
+
+                    <div class="register-field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        <!-- Подсказка -->
+                        {% if field.help_text %}
+
+                            <div class="register-help">
+                                {{ field.help_text }}
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Ошибки поля -->
+                        {% for error in field.errors %}
+
+                            <div class="register-errors">
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- Кнопка регистрации -->
+                <button type="submit"
+                        class="btn btn-primary btn-lg w-100 fw-bold mt-2">
+
+                    Зарегистрироваться
+
+                </button>
+
+            </form>
+
+
+            <!-- Ссылка на авторизацию -->
+            <div class="text-center mt-4">
+
+                <span class="text-muted">
+                    Уже есть аккаунт?
+                </span>
+
+                <a href="{% url 'login' %}"
+                   class="fw-bold text-decoration-none">
+
+                    Войти
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

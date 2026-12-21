@@ -1,31 +1,211 @@
 {% extends "base.html" %}
+{% block title %}Оплата билета — Афиша{% endblock %}
+
 {% block content %}
     <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow mt-5">
-                <div class="card-heder bg-dark text-white">
-                    <h4 class="mb-0">Оплата заказа</h4>
+        <div class="col-md-8">
+            <div class="text-center mb-4">
+                <h1 class="fw-bold">
+                    Оформление билета
+                </h1>
+
+                <p class="text-muted">
+                    Проверьте информацию о бронировании перед оплатой.
+                </p>
+            
+            </div>
+
+            <div class="card shadow mt-4">
+                <div class="card-header bg-dark text-white p-3">
+
+                    <h4 class="mb-0">Информация о заказе №{{booking.id}}</h4>
+
                 </div>
-                <div class="card-body">
-                    <p class="fs-4 text-center">Сумма к оплате: <strong>500 ₽</strong></p>
-                    <hr>
-                    <form>
-                        <div class="mb-3">
-                            <label class="form-label">Номер карты</label>
-                            <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
+
+                
+                <div class="card-body p-4">
+                    
+                    <h3 class="fw-bold mb-4">
+                        {{ booling.session.movie.title }}
+                    </h3>
+
+                    <div class="mb-3">
+
+                        <div class="col-md-6">
+
+                            <p class="text-muted mb-1">
+                                Кинотеатр
+                            </p>
+
+                            <h5>
+                                {{ booking.session.hall.cinema.name }}
+                            </h5>
+                        
                         </div>
+
+                        <div class="col-md-6">
+
+                            <p class="text-muted mb-1">
+                                Зал
+                            </p>
+
+                            <h5>
+                                {{ booking.session.hall.name }}
+                            </h5>
+
+                        </div>
+                    
+                    </div>
+
+                    <hr>
 
                         <div class="row mb-3">
-                            <div class="col-6">
-                                <label class="form-label">CVV</label>
-                                <input type="password" class="form-control" placeholder="***">
+
+                            <div class="col-md-6">
+
+                                <p class="text-muted mb-1">
+                                    Дата и время
+                                </p>
+
+                                <h5>
+                                    {{ booking.session.start_time|date:"d.m.Y H:i" }}
+                                </h5>
+
                             </div>
+
+
+                            <div class="col-md-6">
+
+                                <p class="text-muted mb-1">
+                                    Место
+                                </p>
+
+                                <h5>
+                                    Ряд {{ booking.seat.row }},
+                                    место {{ booking.seat.number }}
+                                </h5>
+
+                            </div>
+
                         </div>
 
-                        <a href="{% url 'profile' %}" class="btn btn-success btn-lg w-100 mt-3">Оплатить</a>
-                    </form>
+                    <hr>
+
+                    <!-- Стоимость и статус -->
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Статус бронирования
+                            </p>
+
+                            {% if booking.status == "reserved" %}
+
+                                <span class="badge bg-warning text-dark fs-6">
+                                    Ожидает оплаты
+                                </span>
+
+                            {% elif booking.status == "paid" %}
+
+                                <span class="badge bg-success fs-6">
+                                    Оплачено
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary fs-6">
+                                    Отменено
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="text-end">
+
+                            <p class="text-muted mb-1">
+                                К оплате
+                            </p>
+
+                            <h2 class="fw-bold text-success">
+                                {{ booking.price }} ₽
+                            </h2>
+
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
+
+            <!-- Блок оплаты -->
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Оплата заказа
+                    </h4>
+
+                    <p class="text-muted">
+                        Для демонстрации работы системы используется имитация оплаты.
+                        Реальные банковские операции не выполняются.
+                    </p>
+
+
+                    {% if booking.status == "reserved" %}
+
+                        <form method="post">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg w-100">
+
+                                Оплатить {{ booking.price }} ₽
+
+                            </button>
+
+                        </form>
+
+                    {% elif booking.status == "paid" %}
+
+                        <div class="alert alert-success mb-3">
+
+                            <h5 class="alert-heading">
+                                Билет успешно оплачен!
+                            </h5>
+
+                            Ваше бронирование подтверждено.
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-secondary">
+                            Это бронирование отменено.
+                        </div>
+
+                    {% endif %}
+
+
+                    <a href="{% url 'profile' %}"
+                       class="btn btn-outline-secondary w-100 mt-3">
+
+                        Перейти в личный кабинет
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
+
     </div>
+
 {% endblock %}
+   

@@ -1,36 +1,204 @@
 {% extends "base.html" %}
+{% block title %}Мои билеты — Афиша{% endblock %}
 
 {% block content %}
-    <h2 class="mb-4">Мои билеты</h2>
 
-    <div class="table-responsive">
-        <table class="table table-hover table-bordered shadow-sm">
-            <thead class="table-dark">
-                <tr>
-                    <th>Фильм</th>
-                    <th>Дата и время</th>
-                    <th>Зал / Место</th>
-                    <th>Статус</th>
-                    <th>Действие</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Дюна: Часть 2</td>
-                    <td>25.05.2024, 18:00</td>
-                    <td>Зал 1, Ряд 5, Место 4</td>
-                    <td><span class="badge bg-success">Оплачен</span></td>
-                    <td><button class="btn btn-sm btn-outline-primary">Показать QR</button></td>
-                </tr>
-                <tr>
-                    <td>Оппенгеймер</td>
-                    <td>10.04.2024, 21:00</td>
-                    <td>Зал 2, Ряд 3, Место 2</td>
-                    <td><span class="badge bg-secondary">Использован</span></td>
-                    <td><button class="btn btn-sm btn-outline-danger">Вернуть</button></td>
-                </tr>
-            </tbody>
-        </table>
-        
+    <!-- Заголоовок страницы -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h1 class="fw-bold mb-2">
+                Мои билеты
+            </h1>
+
+            <p class="text-muted mb-0">
+                Здесь хранится информация о ваших бронированиях.
+            </p>
+        </div>
+
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            Выбрать фильм
+        </a>
+
     </div>
-{% endblock content %}
+
+    <!-- Таблица брони -->
+    <div class="card shadow-sm">
+
+        <div class="card-body p-4">
+
+            {% if bookings %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-midle">
+
+                        <!-- Заголовки таблицы -->
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>№</th>
+                                <th>Фильм</th>
+                                <th>Кинотеатр / Зал</th>
+                                <th>Дата и время</th>
+                                <th>Место</th>
+                                <th>Стоимость</th>
+                                <th>Статус</th>
+                                <th>Действие</th>
+                            </tr>
+
+                        </thead>
+
+                        <!-- Данные бронирований -->
+                        <tbody>
+
+                            {% for booking in bookings %}
+
+                                <tr>
+
+                                    <!-- Номер бронирования -->
+                                    <td>
+                                        <strong>#{{ booking.id }}</strong>
+                                    </td>
+
+
+                                    <!-- Фильм -->
+                                    <td>
+                                        <strong>
+                                            {{ booking.session.movie.title }}
+                                        </strong>
+                                    </td>
+
+
+                                    <!-- Кинотеатр и зал -->
+                                    <td>
+                                        {{ booking.session.hall.cinema.name }}
+
+                                        <div class="text-muted small">
+                                            {{ booking.session.hall.name }}
+                                        </div>
+                                    </td>
+
+
+                                    <!-- Дата и время -->
+                                    <td>
+                                        {{ booking.session.start_time|date:"d.m.Y" }}
+
+                                        <div class="text-muted small">
+                                            {{ booking.session.start_time|date:"H:i" }}
+                                        </div>
+                                    </td>
+
+
+                                    <!-- Место -->
+                                    <td>
+                                        Ряд {{ booking.seat.row }}
+
+                                        <div class="text-muted small">
+                                            Место {{ booking.seat.number }}
+                                        </div>
+                                    </td>
+
+
+                                    <!-- Стоимость -->
+                                    <td>
+                                        <strong>
+                                            {{ booking.price }} ₽
+                                        </strong>
+                                    </td>
+
+
+                                    <!-- Статус -->
+                                    <td>
+
+                                        {% if booking.status == "reserved" %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                Ожидает оплаты
+                                            </span>
+
+                                        {% elif booking.status == "paid" %}
+
+                                            <span class="badge bg-success">
+                                                Оплачено
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-secondary">
+                                                Отменено
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- Действия -->
+                                    <td>
+
+                                        {% if booking.status == "reserved" %}
+
+                                            <a href="{% url 'checkout' booking.id %}"
+                                               class="btn btn-sm btn-primary">
+
+                                                Оплатить
+
+                                            </a>
+
+                                        {% elif booking.status == "paid" %}
+
+                                            <span class="text-success small fw-bold">
+                                                Билет оформлен
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="text-muted small">
+                                                Недоступно
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+                
+                </div>
+
+            {% else %}
+            
+                <!-- Если бронирований нет -->
+                <div class="text-center py-5">
+
+                    <h3 class="fw-bold mb-3">
+                        У вас пока нет билетов
+                    </h3>
+
+                    <p class="text-muted mb-4">
+                        Вы ещё не забронировали ни одного места.
+                    </p>
+
+                    <a href="{% url 'home' %}"
+                       class="btn btn-primary btn-lg">
+
+                        Перейти к афише
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+{% endblock %}
+
